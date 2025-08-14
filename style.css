@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+:root {
+  --slider-bg: #111;
+  --btn-bg: rgba(0,0,0,.5);
+  --btn-bg-hover: rgba(0,0,0,.7);
+  --btn-color: #fff;
+  --dot: #bbb;
+  --dot-active: #fff;
+  --radius: 16px;
+}
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; color:#eaeaea; }
+.slider {
+  position: relative;
+  width: min(900px, 95vw);
+  margin: 32px auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--slider-bg);
+  aspect-ratio: 16/9;
+  user-select: none;
+  touch-action: pan-y;
+}
+.slider__viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.slider__track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+  transition: transform .4s ease;
+}
+.slider__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  position: relative;
+}
+.slider__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display:block;
+}
+.slider__btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: background .2s ease, transform .1s ease;
+}
+.slider__btn:hover { background: var(--btn-bg-hover); }
+.slider__btn:active { transform: scale(.96) translateY(-50%); }
+.slider__btn--prev { left: 10px; }
+.slider__btn--next { right: 10px; }
+.slider__indicators {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  translate: -50% 0;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+.slider__dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--dot);
+  border: none;
+  display: inline-block;
+  cursor: pointer;
+}
+.slider__dot[aria-current="true"] { background: var(--dot-active); }
+.slider__pause {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-color);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 3;
+}
+.slider__sr-only {
+  position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important;
+  overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important;
+}
+.slider.dragging .slider__track { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .slider__track { transition: none; }
+}

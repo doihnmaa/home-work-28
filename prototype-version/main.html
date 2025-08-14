@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hw-28 ptototype-v</title>
+    <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+    <div id="slider-proto" class="slider" aria-roledescription="carousel" aria-label="Галерея овочів"></div>
+
+    <script>
+      const SLIDES_DATA = [
+        { src: "https://th-thumbnailer.cdn-si-edu.com/AXN_8uhBHyJ-nMEE7luMxq0JVQY=/fit-in/1600x0/filters:focal(2000x1390:2001x1391)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/c7/1e/c71e668f-6082-4dab-969a-5cac96f6fa0c/gettyimages-2207598872.jpg", alt: "Помідор" },
+        { src: "https://cdn-ilbieip.nitrocdn.com/xqwDdPehmVtcySpgjQnaFLFbBZtNqOso/assets/images/optimized/rev-1562a4e/www.harvst.co.uk/wp-content/uploads/2022/04/cucumbers-scaled.jpeg", alt: "Огірок" },
+        { src: "https://ucarecdn.com/459eb7be-115a-4d85-b1d8-deaabc94c643/-/format/auto/-/preview/3000x3000/-/quality/lighter/", alt: "Морква" },
+        { src: "https://publish.purewow.net/wp-content/uploads/sites/2/2021/06/types-of-peppers-bell-peppers.jpg?fit=680%2C489", alt: "Перець" },
+      ];
+    </script>
+    <script src="slider.js"></script>
+    <script>
+      var base = new Slider(document.getElementById('slider-proto'), {
+        slides: SLIDES_DATA,
+        autoplay: true,
+        interval: 2500,
+        infinite: true,
+        indicators: true,
+        arrows: true,
+        pauseButton: true,
+        keyboard: true
+      });
+    </script>
+</body>
+</html>
